@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex | Ecosistema Seguro para Creadores Digitales</title>
+  <meta name="description" content="Demo interactiva de Vortex: POD potenciado por IA, comisiones mínimas y protección criptográfica de propiedad intelectual." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] },
+          boxShadow: {
+            glow: "0 0 34px rgba(34, 211, 238, 0.18)",
+            secure: "0 0 28px rgba(16, 185, 129, 0.16)"
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.13), transparent 32rem),
+        radial-gradient(circle at 82% 4%, rgba(139, 92, 246, 0.15), transparent 30rem),
+        linear-gradient(180deg, #020617 0%, #09090b 55%, #020617 100%);
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(18px);
+    }
+    .mesh-line {
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-slate-100 antialiased selection:bg-cyan-400/30">
+  <div class="pointer-events-none fixed inset-0 mesh-line opacity-70"></div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/78 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#inicio" class="flex items-center gap-3" aria-label="Vortex inicio">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-cyan-400/10 ring-1 ring-cyan-300/30">
+          <i data-lucide="shield-half" class="h-5 w-5 text-cyan-300"></i>
+        </span>
+        <span class="text-lg font-extrabold tracking-wide text-white">VORTEX</span>
+      </a>
+
+      <div class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a class="transition hover:text-cyan-300" href="#inicio">Inicio</a>
+        <a class="transition hover:text-cyan-300" href="#catalogo">Catálogo</a>
+        <a class="transition hover:text-cyan-300" href="#creador">Panel de Creador</a>
+        <a class="transition hover:text-cyan-300" href="#seguridad">Seguridad IP</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-200 lg:flex">
+          <span class="h-2 w-2 rounded-full bg-emerald-300 shadow-secure"></span>
+          Pasarela Protegida SSL/TLS
+        </span>
+        <button id="walletBtn" class="inline-flex items-center gap-2 rounded-lg bg-cyan-300 px-3 py-2 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 sm:px-4">
+          <i data-lucide="wallet" class="h-4 w-4"></i>
+          <span class="hidden sm:inline">Conectar Billetera</span>
+          <span class="sm:hidden">Entrar</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative">
+    <section id="inicio" class="mx-auto grid min-h-[calc(100vh-66px)] max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8">
+      <div>
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-400/10 px-3 py-2 text-sm font-semibold text-violet-100">
+          <i data-lucide="sparkles" class="h-4 w-4 text-cyan-300"></i>
+          POD + IA + certificación criptográfica
+        </div>
+        <h1 class="max-w-4xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+          Vortex: El Ecosistema Seguro para Creadores Digitales
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+          Impresión bajo demanda (POD) potenciada por IA, comisiones mínimas y protección criptográfica de propiedad intelectual para estudiantes y artistas independientes.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#catalogo" class="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-300 to-violet-300 px-5 py-3 font-bold text-slate-950 transition hover:brightness-110">
+            <i data-lucide="scan-search" class="h-5 w-5"></i>
+            Explorar Catálogo
+          </a>
+          <a href="#creador" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/7 px-5 py-3 font-bold text-white transition hover:border-cyan-300/50 hover:bg-cyan-300/10">
+            <i data-lucide="upload-cloud" class="h-5 w-5 text-cyan-300"></i>
+            Subir Diseño
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-3 sm:grid-cols-3">
+          <article class="glass rounded-lg p-4">
+            <p class="text-3xl font-extrabold text-cyan-200">87%</p>
+            <p class="mt-1 text-sm text-slate-300">Intención de Adopción</p>
+          </article>
+          <article class="glass rounded-lg p-4">
+            <p class="text-3xl font-extrabold text-violet-200">4.4/5</p>
+            <p class="mt-1 text-sm text-slate-300">Satisfacción de Usuarios</p>
+          </article>
+          <article class="glass rounded-lg p-4">
+            <p class="text-3xl font-extrabold text-emerald-200">0%</p>
+            <p class="mt-1 text-sm text-slate-300">Costo de Inventario</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -inset-1 rounded-[1.5rem] bg-gradient-to-br from-cyan-300/35 via-violet-400/25 to-emerald-300/25 blur-2xl"></div>
+        <div class="relative overflow-hidden rounded-xl border border-white/10 bg-slate-950 shadow-glow">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=80" alt="Ropa urbana personalizada con estética tecnológica" class="h-[28rem] w-full object-cover opacity-80">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent p-6">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-lg border border-cyan-300/20 bg-slate-950/75 p-4 backdrop-blur">
+                <div class="mb-2 flex items-center gap-2 text-cyan-200">
+                  <i data-lucide="fingerprint" class="h-5 w-5"></i>
+                  <span class="text-sm font-bold">Hash SHA-256</span>
+                </div>
+                <p class="font-mono text-xs text-slate-300">a9f4:7d21:88bc:03e1</p>
+              </div>
+              <div class="rounded-lg border border-emerald-300/20 bg-slate-950/75 p-4 backdrop-blur">
+                <div class="mb-2 flex items-center gap-2 text-emerald-200">
+                  <i data-lucide="factory" class="h-5 w-5"></i>
+                  <span class="text-sm font-bold">Printify API</span>
+                </div>
+                <p class="text-xs text-slate-300">Producción automática bajo demanda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="border-y border-white/10 bg-zinc-950/62 py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Marketplace Vortex</p>
+            <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Catálogo certificado</h2>
+            <p class="mt-3 max-w-2xl text-slate-300">Productos personalizados con verificación de origen, estado POD y simulación de compra segura.</p>
+          </div>
+          <div class="flex w-full max-w-md items-center gap-3 rounded-lg border border-white/10 bg-slate-950/80 px-4 py-3">
+            <i data-lucide="search" class="h-5 w-5 shrink-0 text-slate-400"></i>
+            <input id="searchInput" type="search" placeholder="Buscar por producto o artista..." class="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 rounded-lg border border-white/10 bg-slate-950/70 px-4 py-2 text-sm text-slate-300">
+            <i data-lucide="shopping-bag" class="h-4 w-4 text-cyan-300"></i>
+            Pedidos en carrito:
+            <span id="cartCount" class="rounded-md bg-cyan-300 px-2 py-1 font-extrabold text-slate-950">0</span>
+          </div>
+          <span id="resultCount" class="text-sm text-slate-400"></span>
+        </div>
+
+        <div id="productGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="emptyState" class="glass mt-8 hidden rounded-lg p-8 text-center text-slate-300">
+          No encontramos productos para esa búsqueda.
+        </div>
+      </div>
+    </section>
+
+    <section id="creador" class="mx-auto grid max-w-7xl gap-6 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8">
+      <div class="lg:col-span-1">
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-violet-300">Panel de Creador</p>
+        <h2 class="mt-2 text-3xl font-extrabold text-white">Sube, certifica y vende sin inventario.</h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3 lg:col-span-2">
+        <article class="glass rounded-lg p-5">
+          <i data-lucide="image-up" class="h-7 w-7 text-cyan-300"></i>
+          <h3 class="mt-4 font-bold text-white">Carga de diseño</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-300">Mockups generados y listos para productos POD.</p>
+        </article>
+        <article class="glass rounded-lg p-5">
+          <i data-lucide="shield-check" class="h-7 w-7 text-emerald-300"></i>
+          <h3 class="mt-4 font-bold text-white">Certificado IP</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-300">Origen, autoría e integridad con hash verificable.</p>
+        </article>
+        <article class="glass rounded-lg p-5">
+          <i data-lucide="coins" class="h-7 w-7 text-violet-300"></i>
+          <h3 class="mt-4 font-bold text-white">Comisión directa</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-300">Venta validada antes de producción, sin stock físico.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="seguridad" class="border-t border-white/10 bg-slate-950/70 py-16">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.2em] text-emerald-300">Seguridad IP</p>
+          <h2 class="mt-2 text-3xl font-extrabold text-white">Ciberseguridad aplicada al comercio creativo.</h2>
+          <p class="mt-4 leading-7 text-slate-300">Cada producto simula una cadena de confianza: autor, archivo multimedia, hash SHA-256, estado de API POD y pasarela protegida.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-lg border border-emerald-300/20 bg-emerald-400/10 p-5">
+            <i data-lucide="lock-keyhole" class="h-7 w-7 text-emerald-200"></i>
+            <h3 class="mt-4 font-bold text-white">Integridad de archivo</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-300">Validación de que el diseño publicado coincide con el archivo certificado.</p>
+          </div>
+          <div class="rounded-lg border border-cyan-300/20 bg-cyan-400/10 p-5">
+            <i data-lucide="server-cog" class="h-7 w-7 text-cyan-200"></i>
+            <h3 class="mt-4 font-bold text-white">Producción segura</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-300">Flujo simulado hacia Printify con comunicación protegida SSL/TLS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed right-4 top-20 z-50 hidden max-w-sm rounded-lg border border-cyan-300/20 bg-slate-950/95 p-4 shadow-glow backdrop-blur">
+    <div class="flex gap-3">
+      <i data-lucide="satellite-dish" class="mt-0.5 h-5 w-5 shrink-0 text-cyan-300"></i>
+      <div>
+        <p class="font-bold text-white">Pedido seguro iniciado</p>
+        <p class="mt-1 text-sm leading-6 text-slate-300">Conectando de forma segura con API de Printify para producción automática...</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/82 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-xl border border-white/10 bg-slate-950 p-6 shadow-glow">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.2em] text-emerald-300">Certificado de Origen</p>
+          <h3 id="modalTitle" class="mt-2 text-2xl font-extrabold text-white"></h3>
+        </div>
+        <button id="closeModal" class="rounded-lg border border-white/10 p-2 text-slate-300 transition hover:bg-white/10 hover:text-white" aria-label="Cerrar certificado">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="mt-6 space-y-3 text-sm">
+        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-4">
+          <span class="text-slate-400">Diseñador</span>
+          <p id="modalCreator" class="mt-1 font-bold text-white"></p>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-4">
+          <span class="text-slate-400">Integridad multimedia</span>
+          <p id="modalHash" class="mt-1 break-all font-mono text-cyan-200"></p>
+        </div>
+        <div class="rounded-lg border border-emerald-300/20 bg-emerald-400/10 p-4">
+          <span class="text-emerald-200">Estado</span>
+          <p id="modalStatus" class="mt-1 text-slate-100"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-white/10 bg-zinc-950 px-4 py-8 text-center text-sm text-slate-400">
+    Vortex Demo | Ingeniería en Ciberseguridad | Marketplace POD con verificación criptográfica
+  </footer>
+
+  <script>
+    const productosVortex = [
+      {
+        id: 1,
+        titulo: "Polerón Neon Firewall",
+        creador: "Valentina Kode",
+        precio: 32990,
+        imagen: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80",
+        badge: "Autenticidad Verificada (Hash SHA-256)",
+        stock: "API POD: stock virtual ilimitado",
+        hash: "SHA-256: 8e4f9c33c7f91b29a0b6e2430ad4c88d2b5fb120d1a91ab44c201fa78d0a93ef"
+      },
+      {
+        id: 2,
+        titulo: "Poster Cyber Sakura",
+        creador: "Mateo Null",
+        precio: 14990,
+        imagen: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80",
+        badge: "Autenticidad Verificada (Hash SHA-256)",
+        stock: "API POD: impresión en 24h",
+        hash: "SHA-256: b76a1e11c9b8ef241de78f0d6fd207f4310478c35f1e84d99da8ea643cb92a2f"
+      },
+      {
+        id: 3,
+        titulo: "Taza Zero Trust",
+        creador: "Camila Root",
+        precio: 9990,
+        imagen: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=80",
+        badge: "Autenticidad Verificada (Hash SHA-256)",
+        stock: "API POD: disponible bajo demanda",
+        hash: "SHA-256: 6c99b12d22a3de71060456293cfbe7a8648cc2e7a6ccfca0bba94b53f8f7d51a"
+      },
+      {
+        id: 4,
+        titulo: "Camiseta Packet Storm",
+        creador: "Nicolás Flux",
+        precio: 21990,
+        imagen: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80",
+        badge: "Autenticidad Verificada (Hash SHA-256)",
+        stock: "API POD: proveedor sincronizado",
+        hash: "SHA-256: 1fc9e27bd5634b764c91a8f7f66f6b760021c457eb83a71d5031f6af38e27b19"
+      },
+      {
+        id: 5,
+        titulo: "Hoodie Quantum Loop",
+        creador: "Antonia Cipher",
+        precio: 34990,
+        imagen: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=80",
+        badge: "Autenticidad Verificada (Hash SHA-256)",
+        stock: "API POD: lote automático activo",
+        hash: "SHA-256: d4a8d70a2df184912bfbb57d8e3074a930188fc13f66b7f04656713cd13b3120"
+      },
+      {
+        id: 6,
+        titulo: "Print Data Shrine",
+        creador: "Sebastián Hex",
+        precio: 12990,
+        imagen: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+        badge: "Autenticidad Verificada (Hash SHA-256)",
+        stock: "API POD: producción remota lista",
+        hash: "SHA-256: f1b18d8c7b6133cc39a4a2e440bd6bde6a8f0adcf0f911b988b9f3bc559da0ed"
+      }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const cartCount = document.getElementById("cartCount");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    const toast = document.getElementById("toast");
+    const modal = document.getElementById("certificateModal");
+    const closeModal = document.getElementById("closeModal");
+    let pedidoCount = 0;
+    let toastTimer;
+
+    const formatPrice = (value) => new Intl.NumberFormat("es-CL", {
+      style: "currency",
+      currency: "CLP",
+      maximumFractionDigits: 0
+    }).format(value);
+
+    function renderProductos(lista) {
+      grid.innerHTML = "";
+      resultCount.textContent = `${lista.length} producto${lista.length === 1 ? "" : "s"} verificado${lista.length === 1 ? "" : "s"}`;
+      emptyState.classList.toggle("hidden", lista.length !== 0);
+
+      lista.forEach((producto) => {
+        const card = document.createElement("article");
+        card.className = "group overflow-hidden rounded-xl border border-white/10 bg-slate-950/82 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-glow";
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="${producto.imagen}" alt="${producto.titulo}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <div class="absolute left-3 top-3 rounded-full border border-emerald-300/20 bg-slate-950/85 px-3 py-1.5 text-xs font-bold text-emerald-200 backdrop-blur">
+              ${producto.badge}
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-white">${producto.titulo}</h3>
+                <p class="mt-1 text-sm text-slate-400">por ${producto.creador}</p>
+              </div>
+              <button class="certificateBtn rounded-lg border border-emerald-300/20 bg-emerald-400/10 p-2 text-emerald-200 transition hover:bg-emerald-300 hover:text-slate-950" data-id="${producto.id}" aria-label="Ver certificado de ${producto.titulo}" title="Certificado de Origen del Diseñador e integridad del archivo multimedia">
+                <i data-lucide="lock-keyhole" class="h-5 w-5"></i>
+              </button>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <p class="text-2xl font-extrabold text-cyan-200">${formatPrice(producto.precio)}</p>
+              <span class="rounded-md bg-violet-400/10 px-2.5 py-1 text-xs font-semibold text-violet-200">${producto.stock}</span>
+            </div>
+            <button class="addBtn mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 font-bold text-slate-950 transition hover:bg-cyan-200" data-id="${producto.id}">
+              <i data-lucide="plus-circle" class="h-5 w-5"></i>
+              Añadir a Pedido
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function filtrarProductos() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtrados = productosVortex.filter((producto) =>
+        producto.titulo.toLowerCase().includes(query) ||
+        producto.creador.toLowerCase().includes(query)
+      );
+      renderProductos(filtrados);
+    }
+
+    function showToast() {
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    function openCertificate(id) {
+      const producto = productosVortex.find((item) => item.id === Number(id));
+      if (!producto) return;
+      document.getElementById("modalTitle").textContent = producto.titulo;
+      document.getElementById("modalCreator").textContent = producto.creador;
+      document.getElementById("modalHash").textContent = producto.hash;
+      document.getElementById("modalStatus").textContent = "Certificado de Origen del Diseñador e integridad del archivo multimedia validado. Archivo listo para producción POD segura.";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    grid.addEventListener("click", (event) => {
+      const addButton = event.target.closest(".addBtn");
+      const certificateButton = event.target.closest(".certificateBtn");
+
+      if (addButton) {
+        pedidoCount += 1;
+        cartCount.textContent = pedidoCount;
+        showToast();
+      }
+
+      if (certificateButton) {
+        openCertificate(certificateButton.dataset.id);
+      }
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    });
+
+    document.getElementById("walletBtn").addEventListener("click", () => {
+      showToast();
+    });
+
+    searchInput.addEventListener("input", filtrarProductos);
+    renderProductos(productosVortex);
+    lucide.createIcons();
+  </script>
+</body>
+</html>
